@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Digital Product Passport — VoltCycle UrbanCell 504</title>
+  <!-- Load Inter Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              DEFAULT: '#0F294A',
+              light: '#1B3D68',
+            },
+            slatebody: '#2C3E50',
+            mutedlabel: '#5A6B7C',
+            cardblue: {
+              DEFAULT: '#F0F6FC',
+              border: '#D6E6F5',
+              accent: '#E2EEF9',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Custom scrollbar hiding for horizontal pill navigation */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Subtle studio drop shadow for product illustration */
+    .battery-studio-shadow {
+      filter: drop-shadow(0 14px 20px rgba(15, 41, 74, 0.14));
+    }
+
+    /* Print optimization */
+    @media print {
+      body {
+        background: #FFFFFF !important;
+      }
+      .mobile-shell {
+        max-width: 100% !important;
+        box-shadow: none !important;
+        border: none !important;
+        margin: 0 !important;
+      }
+      .sticky-nav, .no-print {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-[#EEF2F6] text-slatebody font-sans antialiased selection:bg-[#D6E6F5] selection:text-navy min-h-screen flex justify-center sm:py-6">
+
+  <!-- Mobile App Viewport Container (~412px max width on desktop, full width on mobile) -->
+  <div class="mobile-shell w-full max-w-[412px] bg-white sm:rounded-[28px] sm:shadow-[0_20px_50px_rgba(15,41,74,0.10)] sm:border sm:border-slate-200/80 overflow-x-clip flex flex-col relative">
+
+    <!-- Top App / Passport Header -->
+    <header class="bg-white border-b border-slate-100 px-4 pt-3.5 pb-3 flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <!-- Minimalist Passport / QR Icon -->
+        <div class="w-8 h-8 rounded-lg bg-[#F0F6FC] border border-[#D6E6F5] flex items-center justify-center text-navy shrink-0" aria-hidden="true">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+            <path d="M14 14h3v3h-3z"></path>
+            <path d="M17 17h4v4h-4z"></path>
+            <path d="M14 21h1"></path>
+            <path d="M21 14v1"></path>
+          </svg>
+        </div>
+        <div>
+          <span class="block text-[13px] font-semibold tracking-tight text-navy leading-tight">Digital Product Passport</span>
+          <span class="block text-[11px] text-mutedlabel leading-tight mt-0.5">ID: DPP-VC-UC504-2026</span>
+        </div>
+      </div>
+
+      <!-- Subtle Functional Utility Actions (Language & Share/Copy Link) -->
+      <div class="flex items-center gap-1.5 no-print">
+        <button id="langBtn" type="button" onclick="toggleLanguageNotice()" class="h-8 px-2.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 active:bg-slate-100 text-[11px] font-medium text-navy flex items-center gap-1 transition-colors" aria-label="Language selector">
+          <svg class="w-3.5 h-3.5 text-mutedlabel" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="2" y1="12" x2="22" y2="12"></line>
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+          </svg>
+          <span>EN</span>
+        </button>
+
+        <button id="shareBtn" type="button" onclick="copyPassportReference()" class="w-8 h-8 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 active:bg-slate-100 text-navy flex items-center justify-center transition-colors" aria-label="Copy passport identifier">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path>
+            <polyline points="16 6 12 2 8 6"></polyline>
+            <line x1="12" y1="2" x2="12" y2="15"></line>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Non-intrusive Toast Notification Bar -->
+    <div id="toastBanner" role="status" aria-live="polite" class="hidden bg-navy text-white text-[12px] px-4 py-2 text-center font-medium transition-all">
+      Passport identifier copied to clipboard.
+    </div>
+
+    <!-- Sticky Section Quick-Jump Pill Bar -->
+    <nav aria-label="Passport sections" class="sticky-nav sticky top-0 z-30 bg-white/95 backdrop-blur-sm border-b border-slate-200/80 px-3 py-2">
+      <div id="navPills" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+        <a href="#section-circularity" data-target="section-circularity" class="nav-pill shrink-0 px-3 py-1.5 rounded-full text-[11.5px] font-medium bg-[#F0F6FC] text-navy border border-[#D6E6F5] transition-colors">
+          1. Circularity
+        </a>
+        <a href="#section-environment" data-target="section-environment" class="nav-pill shrink-0 px-3 py-1.5 rounded-full text-[11.5px] font-medium bg-slate-50 text-mutedlabel border border-slate-200/70 hover:text-navy transition-colors">
+          2. Environment
+        </a>
+        <a href="#section-composition" data-target="section-composition" class="nav-pill shrink-0 px-3 py-1.5 rounded-full text-[11.5px] font-medium bg-slate-50 text-mutedlabel border border-slate-200/70 hover:text-navy transition-colors">
+          3. Composition
+        </a>
+        <a href="#section-usage" data-target="section-usage" class="nav-pill shrink-0 px-3 py-1.5 rounded-full text-[11.5px] font-medium bg-slate-50 text-mutedlabel border border-slate-200/70 hover:text-navy transition-colors">
+          4. Usage
+        </a>
+        <a href="#section-safety" data-target="section-safety" class="nav-pill shrink-0 px-3 py-1.5 rounded-full text-[11.5px] font-medium bg-slate-50 text-mutedlabel border border-slate-200/70 hover:text-navy transition-colors">
+          5. Safety
+        </a>
+        <a href="#section-eol" data-target="section-eol" class="nav-pill shrink-0 px-3 py-1.5 rounded-full text-[11.5px] font-medium bg-slate-50 text-mutedlabel border border-slate-200/70 hover:text-navy transition-colors">
+          6. End-of-life
+        </a>
+      </div>
+    </nav>
+
+    <!-- Main Scrollable Content -->
+    <main class="flex-1 divide-y divide-slate-100">
+
+      <!-- PRODUCT HERO & IDENTIFICATION BLOCK -->
+      <section class="px-4 pt-4 pb-5 bg-white" aria-label="Product identification">
+        <!-- Studio Product Visual Container -->
+        <div class="w-full rounded-2xl bg-gradient-to-b from-[#F7F9FC] to-[#EDF2F7] border border-slate-200/80 px-4 py-5 flex flex-col items-center justify-center relative overflow-hidden">
+          <!-- Subtle Studio Floor Reflection -->
+          <div class="w-48 h-3 bg-slate-900/10 rounded-full blur-md absolute bottom-3"></div>
+
+          <!-- Realistic Technical Studio Render of VoltCycle UrbanCell 504 Downtube E-Bike Battery -->
+          <svg class="w-full max-w-[295px] h-auto battery-studio-shadow relative z-10" viewBox="0 0 360 155" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Product illustration of VoltCycle UrbanCell 504 black removable e-bike battery">
+            <defs>
+              <!-- Matte Anodized Black Aluminum Body Gradient -->
+              <linearGradient id="casingBody" x1="40" y1="26" x2="40" y2="124" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#383E46" />
+                <stop offset="18%" stop-color="#252930" />
+                <stop offset="65%" stop-color="#191C21" />
+                <stop offset="100%" stop-color="#111317" />
+              </linearGradient>
+
+              <!-- Top Bevel Highlight -->
+              <linearGradient id="topRidge" x1="50" y1="26" x2="310" y2="26" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#525A65" stop-opacity="0.3" />
+                <stop offset="50%" stop-color="#7B8594" stop-opacity="0.55" />
+                <stop offset="100%" stop-color="#525A65" stop-opacity="0.3" />
+              </linearGradient>
+
+              <!-- Polymer End-Cap Gradient -->
+              <linearGradient id="polymerCap" x1="0" y1="25" x2="0" y2="126" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#2C3038" />
+                <stop offset="50%" stop-color="#1B1E24" />
+                <stop offset="100%" stop-color="#101216" />
+              </linearGradient>
+
+              <!-- Metallic Connector Pin Gradient -->
+              <linearGradient id="goldPin" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#E5C16C" />
+                <stop offset="100%" stop-color="#A88232" />
+              </linearGradient>
+
+              <!-- Subtle Recessed Panel -->
+              <linearGradient id="sideGroove" x1="75" y1="58" x2="75" y2="96" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#14161A" />
+                <stop offset="100%" stop-color="#23272F" />
+              </linearGradient>
+            </defs>
+
+            <!-- Base Terminal Connector Pins (Left / Bottom Mount End) -->
+            <g id="terminal-connectors">
+              <rect x="22" y="54" width="12" height="42" rx="3" fill="#16181D" stroke="#2F343D" stroke-width="1"/>
+              <!-- Discharge Blade Contacts -->
+              <rect x="16" y="61" width="7" height="4" rx="1" fill="url(#goldPin)"/>
+              <rect x="16" y="69" width="7" height="4" rx="1" fill="url(#goldPin)"/>
+              <!-- Signal Pins -->
+              <rect x="18" y="78" width="5" height="2.5" rx="0.8" fill="#9AA4B2"/>
+              <rect x="18" y="84" width="5" height="2.5" rx="0.8" fill="#9AA4B2"/>
+              <rect x="18" y="90" width="5" height="2.5" rx="0.8" fill="#9AA4B2"/>
+            </g>
+
+            <!-- Left Base Polymer Housing Cap -->
+            <path d="M32 38C32 31.3726 37.3726 26 44 26H74V124H44C37.3726 124 32 118.627 32 112V38Z" fill="url(#polymerCap)" />
+            <line x1="74" y1="26" x2="74" y2="124" stroke="#0D0F12" stroke-width="1.5"/>
+
+            <!-- Main Extruded Matte-Black Aluminum Cell Core -->
+            <rect x="74" y="26" width="206" height="98" fill="url(#casingBody)" />
+            <!-- Specular Top Edge Highlight -->
+            <line x1="44" y1="26.8" x2="312" y2="26.8" stroke="url(#topRidge)" stroke-width="1.4"/>
+
+            <!-- Structural Contour Groove on Main Casing -->
+            <rect x="86" y="56" width="182" height="38" rx="6" fill="url(#sideGroove)" stroke="#333942" stroke-width="0.8"/>
+
+            <!-- Subtle Brand Wordmark & Model Engraving on Casing -->
+            <text x="102" y="78" fill="#CBD5E1" font-family="Inter, sans-serif" font-size="13.5" font-weight="600" letter-spacing="0.06em" opacity="0.88">VoltCycle</text>
+            <text x="102" y="88.5" fill="#94A3B8" font-family="Inter, sans-serif" font-size="7.2" font-weight="500" letter-spacing="0.1em" opacity="0.72">URBANCELL 504 • 36V LMT</text>
+
+            <!-- Integrated Charge Status Button & 4-LED Indicator Strip -->
+            <g id="led-indicator">
+              <rect x="220" y="67" width="36" height="16" rx="8" fill="#121418" stroke="#3B424E" stroke-width="0.9"/>
+              <!-- Power Check Button -->
+              <circle cx="228.5" cy="75" r="4" fill="#262B33" stroke="#525B6B" stroke-width="0.8"/>
+              <path d="M228.5 72.8V74.8" stroke="#94A3B8" stroke-width="0.9" stroke-linecap="round"/>
+              <!-- 4 Subtle Status LEDs -->
+              <circle cx="237.5" cy="75" r="1.4" fill="#38BDF8" opacity="0.9"/>
+              <circle cx="242" cy="75" r="1.4" fill="#38BDF8" opacity="0.9"/>
+              <circle cx="246.5" cy="75" r="1.4" fill="#38BDF8" opacity="0.9"/>
+              <circle cx="251" cy="75" r="1.4" fill="#475569" opacity="0.7"/>
+            </g>
+
+            <!-- Charging Port Weather Cover on Lower Bevel -->
+            <rect x="96" y="106" width="24" height="9" rx="3" fill="#14171C" stroke="#363C46" stroke-width="0.8"/>
+            <circle cx="102" cy="110.5" r="1.3" fill="#64748B"/>
+
+            <!-- Right Top Handle / Integrated Lock Latch Assembly -->
+            <line x1="280" y1="26" x2="280" y2="124" stroke="#0D0F12" stroke-width="1.5"/>
+            <path d="M280 26H312C320.837 26 328 33.1634 328 42V108C328 116.837 320.837 124 312 124H280V26Z" fill="url(#polymerCap)" />
+
+            <!-- Integrated Recessed Carry Grip / Top Latch -->
+            <path d="M292 40H310C313.314 40 316 42.6863 316 46V64C316 67.3137 313.314 70 310 70H292V40Z" fill="#121418" stroke="#363C47" stroke-width="0.9"/>
+            <!-- Lock Cylinder Keyhole Detail -->
+            <circle cx="304" cy="92" r="7.5" fill="#16191F" stroke="#475569" stroke-width="1"/>
+            <circle cx="304" cy="92" r="4.8" fill="#2A303A"/>
+            <rect x="303.1" y="89" width="1.8" height="6" rx="0.6" fill="#0F1115"/>
+
+            <!-- Top Locking Tongue Tab -->
+            <path d="M328 52H336C337.657 52 339 53.3431 339 55V67C339 68.6569 337.657 70 336 70H328V52Z" fill="#64748B"/>
+            <path d="M328 53H335V69H328V53Z" fill="#94A3B8"/>
+          </svg>
+        </div>
+
+        <!-- Product Name & Category Title -->
+        <div class="mt-4">
+          <div class="text-[11px] font-semibold uppercase tracking-wider text-mutedlabel">
+            VoltCycle
+          </div>
+          <h1 class="text-[22px] font-bold text-navy tracking-tight leading-snug mt-0.5">
+            UrbanCell 504
+          </h1>
+          <p class="text-[13px] text-slatebody mt-0.5">
+            Removable e-bike battery — Light Means of Transport (LMT)
+          </p>
+        </div>
+
+        <!-- Product Identification Metadata Card -->
+        <div class="mt-3.5 rounded-xl bg-cardblue border border-cardblue-border p-3.5">
+          <dl class="grid grid-cols-2 gap-x-4 gap-y-2.5 text-[12.5px]">
+            <div>
+              <dt class="text-[11px] text-mutedlabel">Brand</dt>
+              <dd class="font-semibold text-navy mt-0.5">VoltCycle</dd>
+            </div>
+            <div>
+              <dt class="text-[11px] text-mutedlabel">Model identifier</dt>
+              <dd class="font-semibold text-navy mt-0.5">VC-UC504</dd>
+            </div>
+            <div class="col-span-2 pt-1 border-t border-cardblue-border/70">
+              <dt class="text-[11px] text-mutedlabel">Manufacturer</dt>
+              <dd class="font-semibold text-navy mt-0.5">VoltCycle GmbH</dd>
+            </div>
+            <div class="pt-1 border-t border-cardblue-border/70">
+              <dt class="text-[11px] text-mutedlabel">Chemistry</dt>
+              <dd class="font-semibold text-navy mt-0.5">Lithium-ion (NMC)</dd>
+            </div>
+            <div class="pt-1 border-t border-cardblue-border/70">
+              <dt class="text-[11px] text-mutedlabel">Capacity</dt>
+              <dd class="font-semibold text-navy mt-0.5">504 Wh</dd>
+            </div>
+            <div class="pt-1 border-t border-cardblue-border/70">
+              <dt class="text-[11px] text-mutedlabel">Nominal voltage</dt>
+              <dd class="font-semibold text-navy mt-0.5">36 V</dd>
+            </div>
+            <div class="pt-1 border-t border-cardblue-border/70">
+              <dt class="text-[11px] text-mutedlabel">Weight</dt>
+              <dd class="font-semibold text-navy mt-0.5">3.2 kg</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <!-- SECTION 1: CIRCULARITY INFORMATION -->
+      <section id="section-circularity" class="px-4 py-5 bg-white scroll-mt-12" aria-labelledby="heading-circularity">
+        <div class="flex items-center gap-2.5 mb-3">
+          <div class="w-7 h-7 rounded-lg bg-cardblue border border-cardblue-border flex items-center justify-center text-navy shrink-0" aria-hidden="true">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+              <path d="M3 3v5h5"></path>
+              <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"></path>
+              <path d="M16 16h5v5"></path>
+            </svg>
+          </div>
+          <h2 id="heading-circularity" class="text-[16px] font-bold text-navy tracking-tight">
+            Circularity information
+          </h2>
+        </div>
+
+        <div class="rounded-xl bg-cardblue border border-cardblue-border p-3.5 space-y-3">
+          <!-- Highlight Metric Row -->
+          <div class="bg-white/90 rounded-lg border border-cardblue-border px-3 py-2.5 flex items-baseline justify-between gap-2">
+            <span class="text-[12px] font-medium text-mutedlabel">Expected lifetime</span>
+            <span class="text-[13.5px] font-bold text-navy text-right">
+              800 charge cycles <span class="text-[11px] font-normal text-mutedlabel"></span>
+            </span>
+          </div>
+
+          <!-- Concise Overview Points -->
+          <ul class="space-y-2 text-[13px] leading-relaxed text-slatebody">
+            <li class="flex items-start gap-2.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-navy mt-2 shrink-0" aria-hidden="true"></span>
+              <span>Built with a durable outer housing and serviceable internal components to support repairability.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-navy mt-2 shrink-0" aria-hidden="true"></span>
+              <span>Designed to maintain reliable energy storage over multiple years, supporting longer product use and delayed replacement.</span>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- SECTION 2: ENVIRONMENTAL IMPACTS -->
+      <section id="section-environment" class="px-4 py-5 bg-white scroll-mt-12" aria-labelledby="heading-environment">
+        <div class="flex items-center gap-2.5 mb-3">
+          <div class="w-7 h-7 rounded-lg bg-cardblue border border-cardblue-border flex items-center justify-center text-navy shrink-0" aria-hidden="true">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"></path>
+              <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"></path>
+            </svg>
+          </div>
+          <h2 id="heading-environment" class="text-[16px] font-bold text-navy tracking-tight">
+            Environmental impacts
+          </h2>
+        </div>
+
+        <div class="rounded-xl bg-cardblue border border-cardblue-border p-3.5 space-y-3">
+          <!-- Highlight Metric Box -->
+          <div class="bg-white/90 rounded-lg border border-cardblue-border px-3 py-2.5">
+            <div class="text-[11.5px] font-medium text-mutedlabel">Manufacturing carbon footprint</div>
+            <div class="text-[17px] font-bold text-navy mt-0.5">
+              42 kg CO₂e
+            </div>
+            <div class="text-[11px] text-mutedlabel mt-0.5">
+              For battery manufacturing (manufacturer-declared)
+            </div>
+          </div>
+
+          <p class="text-[13px] leading-relaxed text-slatebody">
+            This figure summarizes the estimated greenhouse gas emissions associated with raw material extraction and battery cell and pack manufacturing.
+          </p>
+
+          <p class="text-[11.5px] leading-relaxed text-mutedlabel pt-2 border-t border-cardblue-border/80">
+            Note: This carbon footprint value is an illustrative, manufacturer-declared figure and has not been independently verified.
+          </p>
+        </div>
+      </section>
+
+      <!-- SECTION 3: PRODUCT COMPOSITION -->
+      <section id="section-composition" class="px-4 py-5 bg-white scroll-mt-12" aria-labelledby="heading-composition">
+        <div class="flex items-center gap-2.5 mb-3">
+          <div class="w-7 h-7 rounded-lg bg-cardblue border border-cardblue-border flex items-center justify-center text-navy shrink-0" aria-hidden="true">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+              <polyline points="2 17 12 22 22 17"></polyline>
+              <polyline points="2 12 12 17 22 12"></polyline>
+            </svg>
+          </div>
+          <h2 id="heading-composition" class="text-[16px] font-bold text-navy tracking-tight">
+            Product composition
+          </h2>
+        </div>
+
+        <div class="rounded-xl bg-cardblue border border-cardblue-border p-3.5 space-y-3">
+          <!-- Chemistry Row -->
+          <div class="bg-white/90 rounded-lg border border-cardblue-border px-3 py-2 flex items-center justify-between">
+            <span class="text-[12px] font-medium text-mutedlabel">Battery chemistry</span>
+            <span class="text-[13px] font-bold text-navy">Lithium-ion (NMC)</span>
+          </div>
+
+          <!-- Main Material Categories -->
+          <div>
+            <div class="text-[11.5px] font-semibold text-navy mb-1.5">Main material categories</div>
+            <div class="flex flex-wrap gap-1.5">
+              <span class="px-2.5 py-1 rounded-md bg-white border border-cardblue-border text-[12px] font-medium text-navy">Lithium</span>
+              <span class="px-2.5 py-1 rounded-md bg-white border border-cardblue-border text-[12px] font-medium text-navy">Nickel</span>
+              <span class="px-2.5 py-1 rounded-md bg-white border border-cardblue-border text-[12px] font-medium text-navy">Cobalt</span>
+              <span class="px-2.5 py-1 rounded-md bg-white border border-cardblue-border text-[12px] font-medium text-navy">Manganese</span>
+              <span class="px-2.5 py-1 rounded-md bg-white border border-cardblue-border text-[12px] font-medium text-navy">Graphite</span>
+              <span class="px-2.5 py-1 rounded-md bg-white border border-cardblue-border text-[12px] font-medium text-navy">Aluminium</span>
+              <span class="px-2.5 py-1 rounded-md bg-white border border-cardblue-border text-[12px] font-medium text-navy">Plastics</span>
+            </div>
+          </div>
+
+          <p class="text-[13px] leading-relaxed text-slatebody pt-1">
+            Active cathode and anode materials store electrical energy, enclosed within a protective aluminium and polymer casing alongside copper conductors and electronic battery management components.
+          </p>
+        </div>
+      </section>
+
+      <!-- SECTION 4: USAGE AND MAINTENANCE -->
+      <section id="section-usage" class="px-4 py-5 bg-white scroll-mt-12" aria-labelledby="heading-usage">
+        <div class="flex items-center gap-2.5 mb-3">
+          <div class="w-7 h-7 rounded-lg bg-cardblue border border-cardblue-border flex items-center justify-center text-navy shrink-0" aria-hidden="true">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path>
+            </svg>
+          </div>
+          <h2 id="heading-usage" class="text-[16px] font-bold text-navy tracking-tight">
+            Usage and maintenance
+          </h2>
+        </div>
+
+        <div class="rounded-xl bg-cardblue border border-cardblue-border p-3.5 space-y-3 text-[13px] leading-relaxed text-slatebody">
+          <div>
+            <div class="text-[12px] font-semibold text-navy mb-0.5">Charging and storage</div>
+            <p>
+              Charge the battery at room temperature using a compatible charger. When not in use for extended periods, store it partially charged in a cool, dry place.
+            </p>
+          </div>
+
+          <div class="pt-2.5 border-t border-cardblue-border/80">
+            <div class="text-[12px] font-semibold text-navy mb-0.5">Documentation and replacement parts</div>
+            <p>
+              Full user instructions and routine maintenance guidance are available from the manufacturer. Compatible replacement parts, such as outer seals and mounting hardware, are available through authorized service channels.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 5: SAFETY INFORMATION -->
+      <section id="section-safety" class="px-4 py-5 bg-white scroll-mt-12" aria-labelledby="heading-safety">
+        <div class="flex items-center gap-2.5 mb-3">
+          <div class="w-7 h-7 rounded-lg bg-cardblue border border-cardblue-border flex items-center justify-center text-navy shrink-0" aria-hidden="true">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+              <line x1="12" y1="8" x2="12" y2="12"></line>
+              <line x1="12" y1="16" x2="12.01" y2="16"></line>
+            </svg>
+          </div>
+          <h2 id="heading-safety" class="text-[16px] font-bold text-navy tracking-tight">
+            Safety information
+          </h2>
+        </div>
+
+        <div class="rounded-xl bg-cardblue border border-cardblue-border p-3.5 space-y-3 text-[13px] leading-relaxed text-slatebody">
+          <div class="bg-white/90 rounded-lg border border-cardblue-border px-3 py-2.5">
+            <div class="text-[12px] font-semibold text-navy">Charger compatibility</div>
+            <p class="text-[12.5px] text-slatebody mt-0.5">
+              Always use the manufacturer-recommended charger designed for 36 V Lithium-ion (NMC) battery systems.
+            </p>
+          </div>
+
+          <div>
+            <div class="text-[12px] font-semibold text-navy mb-0.5">Handling precautions</div>
+            <p>
+              Avoid dropping, puncturing, or crushing the battery pack, and do not expose it to fire, water immersion, or extreme temperatures.
+            </p>
+          </div>
+
+          <p class="text-[12px] text-mutedlabel pt-2 border-t border-cardblue-border/80">
+            Detailed safety, transport, and handling instructions are provided in the product safety documentation.
+          </p>
+        </div>
+      </section>
+
+      <!-- SECTION 6: END-OF-LIFE GUIDANCE -->
+      <section id="section-eol" class="px-4 py-5 bg-white scroll-mt-12" aria-labelledby="heading-eol">
+        <div class="flex items-center gap-2.5 mb-3">
+          <div class="w-7 h-7 rounded-lg bg-cardblue border border-cardblue-border flex items-center justify-center text-navy shrink-0" aria-hidden="true">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="3 6 5 6 21 6"></polyline>
+              <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+              <line x1="10" y1="11" x2="10" y2="17"></line>
+              <line x1="14" y1="11" x2="14" y2="17"></line>
+            </svg>
+          </div>
+          <h2 id="heading-eol" class="text-[16px] font-bold text-navy tracking-tight">
+            End-of-life guidance
+          </h2>
+        </div>
+
+        <div class="rounded-xl bg-cardblue border border-cardblue-border p-3.5 space-y-3 text-[13px] leading-relaxed text-slatebody">
+          <div class="bg-white/90 rounded-lg border border-cardblue-border px-3 py-2.5 flex items-start gap-2.5">
+            <!-- Crossed-out Wheeled Bin Mini Icon -->
+            <svg class="w-5 h-5 text-navy shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 6h18"></path>
+              <path d="M8 6V4h8v2"></path>
+              <path d="M6 6l1 14h10l1-14"></path>
+              <line x1="3" y1="3" x2="21" y2="21"></line>
+            </svg>
+            <div>
+              <div class="text-[12px] font-semibold text-navy">Separate collection required</div>
+              <p class="text-[12.5px] text-slatebody mt-0.5">
+                Do not dispose of this battery with regular household or municipal waste.
+              </p>
+            </div>
+          </div>
+
+          <p>
+            Return the used or damaged battery to a designated battery collection point, authorized dealer, or municipal recycling facility.
+          </p>
+
+          <p class="text-[12.5px] text-slatebody pt-2 border-t border-cardblue-border/80">
+            Proper collection enables safe handling and the recovery of valuable materials such as lithium, nickel, cobalt, and aluminium.
+          </p>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-[#F8FAFC] border-t border-slate-200/80 px-4 py-5 text-[11.5px] text-mutedlabel">
+      <div class="flex items-center justify-between text-navy font-semibold">
+        <span>VoltCycle GmbH</span>
+        <span>DPP-VC-UC504-2026</span>
+      </div>
+      <p class="mt-2 leading-relaxed">
+        Product data provided for informational purposes.
+      </p>
+      <div class="mt-4 pt-3 border-t border-slate-200/70 flex items-center justify-between no-print">
+        <button type="button" onclick="window.print()" class="inline-flex items-center gap-1.5 text-navy font-medium hover:underline">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="6 9 6 2 18 2 18 9"></polyline>
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+            <rect x="6" y="14" width="12" height="8"></rect>
+          </svg>
+          <span>Print / Save Passport</span>
+        </button>
+
+        <a href="#" class="text-navy font-medium hover:underline">
+          Back to top ↑
+        </a>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Minimal Interactive Script for Scroll-Spy Navigation & Utility Actions -->
+  <script>
+    // Active section highlight in sticky pill bar during scroll
+    document.addEventListener('DOMContentLoaded', () => {
+      const sections = document.querySelectorAll('main section[id^="section-"]');
+      const navPills = document.querySelectorAll('.nav-pill');
+      const navContainer = document.getElementById('navPills');
+
+      function setActivePill(targetId) {
+        navPills.forEach(pill => {
+          const isMatch = pill.getAttribute('data-target') === targetId;
+          if (isMatch) {
+            pill.classList.remove('bg-slate-50', 'text-mutedlabel', 'border-slate-200/70');
+            pill.classList.add('bg-[#F0F6FC]', 'text-navy', 'border-[#D6E6F5]');
+            // Smoothly keep active pill visible in horizontal bar
+            if (navContainer) {
+              const scrollLeft = pill.offsetLeft - navContainer.offsetWidth / 2 + pill.offsetWidth / 2;
+              navContainer.scrollTo({ left: scrollLeft, behavior: 'smooth' });
+            }
+          } else {
+            pill.classList.remove('bg-[#F0F6FC]', 'text-navy', 'border-[#D6E6F5]');
+            pill.classList.add('bg-slate-50', 'text-mutedlabel', 'border-slate-200/70');
+          }
+        });
+      }
+
+      const observerOptions = {
+        root: null,
+        rootMargin: '-20% 0px -65% 0px',
+        threshold: 0
+      };
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            setActivePill(entry.target.id);
+          }
+        });
+      }, observerOptions);
+
+      sections.forEach(section => observer.observe(section));
+    });
+
+    // Helper for non-intrusive toast feedback
+    let toastTimeout;
+    function showToast(message) {
+      const banner = document.getElementById('toastBanner');
+      if (!banner) return;
+      banner.textContent = message;
+      banner.classList.remove('hidden');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        banner.classList.add('hidden');
+      }, 2600);
+    }
+
+    // Copy Passport Reference using execCommand fallback for iframe compatibility
+    function copyPassportReference() {
+      const textToCopy = 'VoltCycle UrbanCell 504 — Digital Product Passport (ID: DPP-VC-UC504-2026)';
+      const tempInput = document.createElement('textarea');
+      tempInput.value = textToCopy;
+      tempInput.setAttribute('readonly', '');
+      tempInput.style.position = 'absolute';
+      tempInput.style.left = '-9999px';
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        showToast('Passport identifier copied: DPP-VC-UC504-2026');
+      } catch (err) {
+        showToast('Passport ID: DPP-VC-UC504-2026');
+      }
+      document.body.removeChild(tempInput);
+    }
+
+    // Language button feedback
+    function toggleLanguageNotice() {
+      showToast('Language: English (EN)');
+    }
+  </script>
+</body>
+</html>
